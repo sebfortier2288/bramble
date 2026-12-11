@@ -77,6 +77,10 @@ A **release** APK is the same chain, driven from the repo root by `pnpm run rele
 unsigned output, and publishes the GitHub release. It all runs on this Mac; see
 [docs/release-signing.md](../../docs/release-signing.md).
 
+On Android, Bramble trusts user-installed CA certificates as well as system CAs for HTTPS
+connections, including requests from the WebView and native HTTP transport. TLS certificate and
+hostname validation remain enabled.
+
 **JDK 21 is required for Gradle.** The Capacitor plugin modules declare a Java 21 toolchain, so a
 direct `gradlew` build on the system-default JDK 17 fails with
 `Cannot find a Java installation ... {languageVersion=21}`. `pnpm run:android` and the
